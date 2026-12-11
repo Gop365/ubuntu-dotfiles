@@ -1,0 +1,36 @@
+#!/bin/bash
+# Install ak820-linux-lifeline as a systemd service.
+# Run as root: sudo ./install
+
+# Stop at the first error.
+set -e
+
+# Work from the directory this script lives in, not from wherever you happen
+# to be standing when you run it.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$DIR/install-vars"
+
+if [[ $EUID -ne 0 ]]; then
+    echo "Root is needed for this. Run it again with: sudo ./install" >&2
+    exit 1
+fi
+
+if [[ ! -f "$DIR/$TARGET" ]]; then
+    echo "$TARGET is missing from $DIR, so there is nothing to install. Stopping here." >&2
+    exit 1
+fi
+
+echo "Copying $TARGET to $INSTALL_PATH ..."
+install -m 755 "$DIR/$TARGET" "$INSTALL_PATH"
+
+echo "Copying $SERVICE to $SERVICE_PATH ..."
+install -m 644 "$DIR/$SERVICE" "$SERVICE_PATH"
+
+echo "Reloading systemd and starting the service ..."
+systemctl daemon-reload
+systemctl enable --now "$SERVICE"
+
+echo
+echo "Done. Check on it with:"
+echo "  systemctl status $SERVICE"
+echo "  journalctl -u $SERVICE -f"

@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Names and locations of the pieces we install. Both install and uninstall
+# source this file, so the paths only live in one place.
+
+TARGET="ak820-linux-lifeline.py"                  # Program to install.
+DST="/usr/local/bin"                              # Where the program goes.
+INSTALL_PATH="${DST}/${TARGET}"                   # Full path of the installed program.
+
+SERVICE="ak820-linux-lifeline.service"            # systemd unit filename.
+SERVICE_PATH="/etc/systemd/system/${SERVICE}"     # Where the unit goes.

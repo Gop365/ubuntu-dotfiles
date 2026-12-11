@@ -1,0 +1,40 @@
+#!/bin/bash
+# Remove the ak820-linux-lifeline systemd service and its program file.
+# Run as root: sudo ./uninstall
+
+set -e
+
+# Work from the directory this script lives in, not from wherever you are.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$DIR/install-vars"
+
+if [[ $EUID -ne 0 ]]; then
+    echo "Root is needed for this. Run it again with: sudo ./uninstall" >&2
+    exit 1
+fi
+
+if systemctl list-unit-files | grep -q "^$SERVICE"; then
+    echo "Stopping and disabling $SERVICE ..."
+    systemctl disable --now "$SERVICE" 2>/dev/null || true
+else
+    echo "$SERVICE is not known to systemd, nothing to stop."
+fi
+
+if [[ -f $SERVICE_PATH ]]; then
+    echo "Removing $SERVICE_PATH ..."
+    rm -f "$SERVICE_PATH"
+    systemctl daemon-reload
+    systemctl reset-failed "$SERVICE" 2>/dev/null || true
+else
+    echo "$SERVICE_PATH is not there, skipping."
+fi
+
+if [[ -f $INSTALL_PATH ]]; then
+    echo "Removing $INSTALL_PATH ..."
+    rm -f "$INSTALL_PATH"
+else
+    echo "$INSTALL_PATH is not there, skipping."
+fi
+
+echo
+echo "Uninstalled."

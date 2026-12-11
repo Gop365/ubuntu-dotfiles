@@ -1,0 +1,17 @@
+[Unit]
+Description=Keep Microdia 2.4G dongles (Ajazz AK820 Pro) connected on Linux
+# No ordering is needed here. If the dongle is not there yet at boot, the
+# daemon keeps rescanning and picks it up as soon as it shows up.
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ak820-linux-lifeline.py
+Restart=always
+RestartSec=2
+
+# hidraw nodes are owned by root by default, so this has to run as root unless
+# you add a udev rule that gives a group access to them.
+User=root
+
+[Install]
+WantedBy=multi-user.target
