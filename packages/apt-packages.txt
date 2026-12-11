@@ -76,6 +76,7 @@ polychromatic
 preload
 python3-pip
 qbittorrent
+rclone
 shim-signed
 software-properties-gtk
 steam-launcher

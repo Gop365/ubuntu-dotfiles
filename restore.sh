@@ -9,6 +9,7 @@ fi
 echo "2. Восстановление конфигов, шрифтов, иконок и курсоров..."
 mkdir -p ~/.config ~/.icons ~/.themes ~/.local/share/fonts
 cp -r configs/kitty ~/.config/ 2>/dev/null
+cp -r configs/rclone ~/.config/ 2>/dev/null
 cp -r configs/conky ~/.config/ 2>/dev/null
 cp -r configs/autostart ~/.config/ 2>/dev/null
 cp configs/bashrc ~/.bashrc 2>/dev/null

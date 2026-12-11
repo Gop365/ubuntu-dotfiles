@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Exec=sh -c "mkdir -p $HOME/YandexDisk && rclone mount Yandex: $HOME/YandexDisk --vfs-cache-mode writes --daemon"
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+Name=Yandex Disk Mount
