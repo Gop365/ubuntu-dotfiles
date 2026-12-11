@@ -1,0 +1,16 @@
+ch.tlaun.TL
+com.github.wwmm.easyeffects
+com.obsproject.Studio
+io.github.kolunmi.Bazaar
+md.obsidian.Obsidian
+net.davidotek.pupgui2
+org.audacityteam.Audacity
+org.kde.kstars
+org.kde.labplot
+org.paraview.ParaView
+org.spyder_ide.spyder
+org.stellarium.Stellarium
+org.telegram.desktop
+org.vinegarhq.Sober
+ru.linux_gaming.PortProton
+space.rirusha.Cassette

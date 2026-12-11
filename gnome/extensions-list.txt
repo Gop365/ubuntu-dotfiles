@@ -1,0 +1,14 @@
+blur-my-shell@aunetx
+caffeine@patapon.info
+compiz-alike-magic-lamp-effect@hermes83.github.com
+clipboard-indicator@tudmotu.com
+media-controller@naimur
+space-bar@luchrioh
+logomenu@aryan_k
+ding@rastersoft.com
+snapd-prompting@canonical.com
+snapd-search-provider@canonical.com
+tiling-assistant@ubuntu.com
+ubuntu-appindicators@ubuntu.com
+ubuntu-dock@ubuntu.com
+web-search-provider@ubuntu.com
